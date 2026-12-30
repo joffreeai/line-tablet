@@ -9,8 +9,8 @@ import { OCR_READY_TIMEOUT_MS } from '../lib/ui-map.js';
 // the window list is not that: Notification Center keeps a layer that lets clicks through over
 // the whole main display, and a live run stopped on it. This builds the real helper and runs
 // its self-test, which puts two all-but-invisible windows on screen for a moment and posts no
-// event. So it runs only on macOS with LINE_DESKTOP_NATIVE_TESTS=1, never in CI or a plain
-// `npm test`.
+// event. So it runs only on macOS with LINE_DESKTOP_NATIVE_TESTS=1, as in CI, and never in a
+// plain `npm test`.
 const enabled = process.platform === 'darwin' && process.env.LINE_DESKTOP_NATIVE_TESTS === '1';
 const skip = enabled ? false : 'macOS only, with LINE_DESKTOP_NATIVE_TESTS=1';
 

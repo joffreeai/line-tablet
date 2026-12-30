@@ -34,6 +34,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+        env:
+          LINE_DESKTOP_NATIVE_TESTS: 1 # on the Mac
 
   # The set-up as docs/setup.md says it, from a system with nothing on it to a tablet without LINE.
   setup-linux:

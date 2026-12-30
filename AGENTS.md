@@ -9,7 +9,7 @@ They apply to everyone, person or agent, who changes `line-tablet`. If your user
 - No test starts a tablet, a browser or LINE, writes outside a temporary folder, or connects to another computer. `test/helpers/fake-tablet.js` stands for the tablet, and `test/helpers/fake-line.js` for LINE on it.
 - CI also goes through [the setup](docs/setup.md) on Linux and Windows, up to the tablet without LINE, with the commands as they stand in the guide (`test/live/setup-guide.js`). It takes them by their order: so keep that, and keep each block whole in itself.
 - After a change to how a long list is read (`lib/android/rows.js`, `lib/android/line.js`), read a thousand invented chats: `RANDOM_CHATS=1000 node --test --test-name-pattern "of any chat" test/android/line.test.js`.
-- After a change to `native/line-ax.swift`, run the tests on a Mac with `LINE_DESKTOP_NATIVE_TESTS=1`. For a moment that puts two windows on the screen that can hardly be seen.
+- After a change to `native/line-ax.swift`, run the tests on a Mac with `LINE_DESKTOP_NATIVE_TESTS=1`, as CI does. For a moment that puts two windows on the screen that can hardly be seen.
 
 ## Code
 
