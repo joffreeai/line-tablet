@@ -31,7 +31,7 @@ And some things may be in the way. Ask the user about them:
 - **An administrator's rights.** On Windows and Linux, the user needs them to install what is missing, and to let the computer run a virtual one.
 - **Other people on this computer.** While the tablet is on, [every program and user of the computer can work it](security.md#on-your-computer). So don't set it up on one that other people use.
 - **LINE on an Android tablet.** LINE allows an account one Android device beside the phone. If the user has LINE on an Android tablet, or on a second Android phone, that one gets signed out. LINE on an iPad, a Mac or Windows stays signed in.
-- **LINE's terms.** LINE does not support emulators, and its terms let it close an account that is used in a way it does not allow. Show the user [what they say](security.md#lines-terms), and let them decide.
+- **LINE's terms.** LINE does not support emulators, and its terms let it block or delete an account that is used in a way it does not allow. Show the user [what they say](security.md#lines-terms), and let them decide.
 - **Your sandbox.** Codex, for one, runs your commands without the network, and lets them write only inside the project. These steps need the network, `127.0.0.1` and, on Linux, `/dev/kvm`. They write into the system's temporary folder and, in the user's home folder, into `.agents`, `.claude`, `.android`, `line-tablet-log`, the folder of Android's tools and, on Linux, `.local/state`. Each later command of `line-tablet` needs the same. So ask the user to let you run all of them outside the sandbox. That goes for the checks too: inside, they can miss what is there.
 
 ## Where to go on
@@ -187,7 +187,7 @@ if (-not (Test-Path "$tools\latest")) {
   Remove-Item "$tools\tools.zip"
 }
 & "$tools\latest\bin\android.exe" --no-metrics "--sdk=$sdk" sdk install platform-tools emulator "build-tools;36.1.0" "system-images;android-34;google_apis;x86_64"
-if ($?) { & "$sdk\emulator\emulator.exe" -accel-check }
+if ($LASTEXITCODE -eq 0) { & "$sdk\emulator\emulator.exe" -accel-check }
 ```
 
 - **It says that there is no `android`, and it has downloaded nothing:** an older `latest` is there, from Android Studio for example. Rename that folder to `old`, and run the lines again.
@@ -217,7 +217,7 @@ This is the right file for every computer: with an Intel or AMD processor, the t
 
 ## 5. Sign in
 
-The tablet becomes a second device of the user's LINE account, as LINE on a computer is one. The phone stays the main device. If the user has LINE on an Android tablet, it is signed out there now: say so once more.
+The tablet becomes one more device of the user's LINE account, as LINE on a computer is one. The phone stays the main device. If the user has LINE on an Android tablet, it is signed out there now: say so once more.
 
 **Agent:** run `line-tablet sign-in` in the background. Within half a minute it prints a link, such as `http://127.0.0.1:51734/Vb3kq0ZxT1aM/`, on the error output. Give the user that link. It opens on this computer only. The command goes on running, and ends with its JSON object when LINE is signed in.
 

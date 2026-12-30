@@ -11,7 +11,7 @@ JSON      ◀──    says what it read, or what was sent
 ```
 
 - **The tablet is Google's Android emulator,** which developers use for testing apps. It runs without a window, so it needs neither the screen nor the mouse.
-- **LINE is signed in as a second device** (LINE calls it a sub device), beside the phone. The phone stays the main device.
+- **LINE is signed in as one more device** (LINE calls it a sub device), beside the phone. The phone stays the main device.
 - **No unofficial client:** nothing here speaks LINE's network protocol, changes the app, or reads its files.
 
 ## The parts
@@ -77,5 +77,5 @@ Seen on a Mac in December 2026, with LINE 15.6.0:
 - Every message has a time on the screen. One without is cut off by the edge of the list, or it is the user's and still on its way. The sender's name stands only at the first of the messages that somebody sends within a minute.
 - LINE takes no film of more than 5 minutes into a chat. It says so in a message that the layout does not show. So `send-files` sends such a film as a file.
 - An upright film arrives as 720×1280. From LINE for Mac, it arrives as 404×720.
-- LINE signs out a second device that is not used for some time. How long, it does not say.
+- LINE signs out such a device when it is not used for some time. How long, it does not say.
 - LINE's search finds no messages for a word of one letter.

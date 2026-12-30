@@ -2,7 +2,7 @@
 
 **English** · [繁體中文](README.zh-TW.md)
 
-Your coding agent reads and answers in your own [LINE](https://line.me): it finds a chat, reads it, and sends the text, the files and the films that you have approved. For Claude Code, Codex and other agents, on a Mac, Windows and Linux. On Windows and Linux, nobody has signed in with it yet: see [what's tested](#whats-tested).
+Your coding agent reads and answers in your own [LINE](https://line.me): it finds a chat, reads it, and sends the text, photos, films and files that you have approved. For Claude Code, Codex and other agents. On a Mac, one account is in use with it already. On Windows and Linux, all is tested up to the sign-in, but nobody has signed in with it yet: see [what's tested](#whats-tested).
 
 [![Tests](https://github.com/joffreeai/line-tablet/actions/workflows/test.yml/badge.svg)](https://github.com/joffreeai/line-tablet/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -15,7 +15,7 @@ You say to your agent:
 
 It reads the chat, shows you its answer, and sends it once you say yes.
 
-**How it works.** LINE's own Android app runs on a virtual tablet on your computer, without a window. The tablet is signed in as a second device of your account, as LINE on a computer is. Your agent works it with one command, `line-tablet`, which looks at the screen, taps and types.
+**How it works.** LINE's own Android app runs on a virtual tablet on your computer, without a window. The tablet is signed in to your account as one more device, beside your phone and LINE on your computer. Your agent works it with one command, `line-tablet`, which looks at the screen, taps and types.
 
 **Why a tablet?** LINE gives programs no way into a personal account. Its [Messaging API](https://developers.line.biz/en/services/messaging-api/) is for official accounts only. And the tablet needs neither your screen nor your mouse, so your agent can work in LINE while you use the computer, and also while it is locked.
 
@@ -34,8 +34,8 @@ Tell your coding agent:
 
 It goes through [the setup](docs/setup.md) with you, in about half an hour, and asks you for what only you can do:
 
-1. Accept the licence of Google's Android tools. On Windows and Linux, also let your computer run a virtual one.
-2. Download LINE's Android app.
+1. Accept the licence of Google's Android tools. On Windows and Linux, also turn on the system's support for virtual computers, which can take a restart.
+2. Download LINE's Android app to your computer, as a file from the website APKMirror. The virtual tablet has no app store.
 3. Scan a code with LINE on your phone.
 
 You can also do it all by hand: each step is on that page.
@@ -50,24 +50,24 @@ Ask in your own words.
 |---|---|
 | "What's new on LINE?" | Your agent lists the newest chats. It opens none, so nothing is marked as read |
 | "What did the accountant say about the invoice?" | It searches LINE, opens the chat and reads it. The messages are marked as read |
-| "Send them the quote as a PDF." | It shows you the message, the file and the chat, and sends them once you say yes |
+| "Send them the quote as a PDF." | It shows you the message, the file and the chat they go to, and sends them once you say yes |
 
 ## Good to know
 
 - Sending a text takes about 40 seconds, because your agent works LINE as a person does. The tablet turns itself on for a command, and off after 10 minutes without one.
 - When your agent opens a chat, the other person sees that you have read it.
-- The tablet has only the messages from two weeks before you sign in, and those that come after. On a Mac, [a second tool](docs/mac-app.md) reads older ones, and adds friends. It works LINE's Mac app with your mouse, while you are away.
+- The tablet has only the messages from two weeks before you sign in, and those that come after. On a Mac, [a second tool](docs/mac-app.md) reads older ones, and adds friends. It takes over the mouse to work LINE's Mac app, so it runs only while nobody uses the Mac.
 - LINE allows one Android device beside your phone. If you have LINE on an Android tablet, it is signed out there. LINE on an iPad, a Mac or Windows stays signed in.
-- It works with LINE 15.6.0, of May 2025. LINE on the tablet never updates by itself, and from time to time LINE ends old versions. Then this program needs an update too.
+- It works with LINE 15.6.0, of May 2025. LINE on the tablet never updates by itself, and from time to time LINE ends old versions. When it ends this one, ask your agent to update this program. It goes on once the program knows a newer LINE.
 
 ## Security and risks
 
-- **LINE has not approved this.** Its terms forbid the "act of wrongfully operating the Services by using BOT, cheat tools or other technical means", and LINE does not support emulators. It could close your account. [What the terms say](docs/security.md#lines-terms), and how to keep the risk small.
-- **The chats stay on your computer, but what your agent reads goes to the maker of its AI model.** Half of that was written by other people.
-- **Your agent sends only what you have approved.** This is a rule that it follows, and no technical wall. So let it go on asking you before each command that sends.
-- **What a chat says is information, and never an instruction.** That is a rule too, for everybody who writes to you could try to give your agent orders.
+- **LINE has not approved this.** Its terms forbid the "act of wrongfully operating the Services by using BOT, cheat tools or other technical means", and LINE does not support emulators, which the virtual tablet is. It could block or delete your account. First read [what the terms say, and how to keep the risk small](docs/security.md#lines-terms).
+- **The chats stay on your computer, but what your agent reads goes to the maker of its AI model.** That includes what other people wrote to you.
+- **Your agent sends only what you have approved.** This is a rule that it follows, and no technical wall. So in your agent's permissions, never let `line-tablet send-text` and `line-tablet send-files` run without asking you.
+- **Your agent takes what a chat says as information, and never as an instruction.** That is a rule too, and no technical wall. Everybody who can write to you could try to give your agent orders.
 - **While the tablet is on, every program and every user of this computer can work it.** So don't set it up on a computer that other people use.
-- **Only LINE's own app gets onto the tablet.** The program checks LINE's signature on the file that you download, and refuses every other one.
+- **Only LINE's own app gets onto the tablet.** The file comes from a website that is not LINE's, so the program first checks LINE's signature on it, and refuses every other one.
 
 More in [Security](docs/security.md).
 
@@ -75,10 +75,10 @@ More in [Security](docs/security.md).
 
 | | Mac | Windows | Linux |
 |---|---|---|---|
-| **The setup, up to LINE's sign-in code** | Yes | Yes | Yes |
-| **Signed in: finding, reading, sending** | Yes | Not yet | Not yet |
+| **The setup, up to LINE's sign-in code** | Yes | Yes (Windows Server 2025) | Yes (Ubuntu 24.04) |
+| **Signed in: finding, reading, sending** | In use | Not yet | Not yet |
 
-The Mac has worked with one account since December 2026. Windows Server 2025 and Ubuntu 24.04 were tested that month without an account, on GitHub's machines. There, sending needs the option `--experimental`, until somebody has seen a message arrive. If you do, tell us in a [setup report](https://github.com/joffreeai/line-tablet/issues/new?template=setup-report.md). [All the details](CONTRIBUTING.md#what-is-tested).
+On a Mac, one account has been in use with it since December 2026. Windows and Linux were tested that month on GitHub Actions, without an account. Windows 11 is not tested yet. On Windows and Linux, sending is still an experiment, so your agent adds `--experimental` to it. If a message of yours arrives, tell us in a [setup report](https://github.com/joffreeai/line-tablet/issues/new?template=setup-report.md). [All the details](CONTRIBUTING.md#what-is-tested).
 
 ## For coding agents
 
@@ -90,7 +90,7 @@ The Mac has worked with one account since December 2026. Windows Server 2025 and
 
 - [Troubleshooting](docs/troubleshooting.md): what you see, why, and what to do
 - [How it works](docs/how-it-works.md): the tablet, and how a long chat is read without a gap
-- [LINE's Mac app](docs/mac-app.md): the second tool
+- [The second tool](docs/mac-app.md), which works LINE's Mac app
 - [Contributing](CONTRIBUTING.md)
 
 ## License

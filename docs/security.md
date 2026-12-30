@@ -4,7 +4,7 @@ Your LINE holds what you wrote, and what other people wrote to you. This page sa
 
 ## Who gets to see it
 
-- **The maker of your agent's AI model.** What your agent reads goes there: the titles of chats, the messages, the pictures of the screen. That is so with all that an agent reads, but here other people wrote half of it.
+- **The maker of your agent's AI model.** What your agent reads goes there: the titles of chats, the messages, the pictures of the screen. That is so with all that an agent reads, but here it includes what other people wrote to you.
 - **Nobody else through this program.** It has no server and collects nothing, and it tells Google's tools to report nothing either (`--no-metrics`). LINE's app talks to LINE's servers, as on your phone. The Android on the tablet talks to Google's, as every Android does.
 
 ## On your computer
@@ -41,7 +41,7 @@ This program is not LINE's, and LINE has not approved it. This is what LINE says
 - **[Special terms for users in Taiwan](https://terms.line.me/line_terms?lang=zh-Hant)** (「LINE聊天服務之特別條款」). Section 4 lets LINE delete an account without notice for 「嚴重濫用」, serious abuse. By section 1, that is among others 「以任何異常或未經授權之方式使用本聊天服務」, using the chats in an unusual way or one that is not authorized, and 「使用非本公司提供之官方軟體存取本聊天服務」, using them with software that is not LINE's own.
 - **[System requirements](https://help.line.me/line/?contentId=10002433).** LINE is not supported on "Simulators/emulators (virtual environments)".
 
-So LINE could close your account, and you would lose your chats with it. We know of no account that this has happened to. But this program has worked with one account only, since December 2026, so that says little. Decide for yourself. To keep the risk small:
+So LINE could block or delete your account, and you would lose your chats with it. We know of no account that this has happened to. But this program has worked with one account only, since December 2026, so that says little. Decide for yourself. To keep the risk small:
 
 - **Use it as you use LINE yourself:** with people who know you, one message at a time. It is not for advertising, and not for writing to many people or adding many friends.
 - **For a business that answers its customers,** take a LINE Official Account. LINE has a way for programs into that one, the [Messaging API](https://developers.line.biz/en/services/messaging-api/).
