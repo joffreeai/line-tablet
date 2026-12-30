@@ -302,6 +302,8 @@ test('LINE\'s links, the way to the background, the clock, the rotation and the 
   assert.equal(device.isOnline(), true);
   answer = { status: 1, stdout: '', stderr: 'nc: line.me: No address associated with hostname\n' };
   assert.equal(device.isOnline(), false);
+  device.renewWifi();
+  assert.equal(last(), 'svc wifi disable && svc wifi enable');
 });
 
 test('openLine() succeeds on clean output and throws TABLET_FAILED when am prints Error with exit 0', (t) => {

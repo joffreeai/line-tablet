@@ -408,6 +408,26 @@ test('a tablet that is off is started, and one without LINE or the internet is a
   assert.equal(offline.tablet.called('layout'), 0);
 });
 
+test('a tablet that stays without the internet gets its Wi-Fi turned off and on, once', async () => {
+  const online = (tablet, at) => Object.defineProperty(tablet, 'offline', { get: () => tablet.now() < at });
+  const slow = setup();
+  online(slow.tablet, 25);
+  assert.equal((await slow.run('list-chats')).ok, true);
+  assert.equal(slow.tablet.called('renewWifi'), 0, 'it comes by itself, as after most starts');
+
+  const broken = setup();
+  broken.tablet.offline = true;
+  broken.tablet.onRenewWifi = (tablet) => online(tablet, tablet.now() + 5);
+  assert.equal((await broken.run('list-chats')).ok, true);
+  assert.equal(broken.tablet.called('renewWifi'), 1);
+
+  const unplugged = setup();
+  unplugged.tablet.offline = true;
+  assert.equal((await unplugged.run('list-chats')).error.code, 'TABLET_OFFLINE');
+  assert.equal(unplugged.tablet.called('renewWifi'), 1);
+  assert.equal(Math.round(unplugged.tablet.now()), 120);
+});
+
 test('one command at a time: the next one waits for its turn, for 5 minutes at most', async () => {
   const { tablet, ctx, logDir, run } = setup();
   const lock = path.join(ctx.stateDir, 'tablet', 'ui.lock');

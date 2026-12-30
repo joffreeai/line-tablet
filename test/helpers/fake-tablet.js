@@ -86,6 +86,7 @@ export class FakeDevice {
     this.onStop = opts.onStop ?? null;
     this.onOpenLine = opts.onOpenLine ?? null;
     this.onTap = opts.onTap ?? null;
+    this.onRenewWifi = opts.onRenewWifi ?? null;
   }
 
   log(name, arg) {
@@ -169,6 +170,11 @@ export class FakeDevice {
 
   isOnline() {
     return this.online;
+  }
+
+  renewWifi() {
+    this.log('renewWifi');
+    this.onRenewWifi?.(this);
   }
 
   settlePermissions() {

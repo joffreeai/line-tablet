@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { LINE_PACKAGE } from '../../lib/android/device.js';
-import { MAX_CODES, MAX_OPENS, SCALE, SignIn, chosenDevice } from '../../lib/android/sign-in.js';
+import { MAX_CODES, MAX_OFFLINE, MAX_OPENS, SCALE, SignIn, chosenDevice } from '../../lib/android/sign-in.js';
 import { FakeDevice, fillRect, lineWindow, makePicture, tempDir, uiNode } from '../helpers/fake-tablet.js';
 import { assertRights } from '../helpers/rights.js';
 
@@ -302,6 +302,22 @@ test('SignIn: LINE is not opened before the tablet has internet', () => {
   device.online = true;
   assert.deepEqual([signIn.step().step, signIn.step().step], ['starting', 'code']);
   assert.equal(device.called('openLine'), 1);
+});
+
+test('SignIn: a tablet that stays without the internet gets its Wi-Fi turned off and on, once', () => {
+  const device = new FakeDevice({ running: true, booted: true, online: false, windows: qrWindow('00:20') });
+  const signIn = new SignIn(device);
+  const lookOffline = (times) => {
+    for (let i = 0; i < times; i++) assert.throws(() => signIn.step(), { code: 'TABLET_OFFLINE' });
+    return device.called('renewWifi');
+  };
+  assert.deepEqual([lookOffline(MAX_OFFLINE - 1), lookOffline(1), lookOffline(2 * MAX_OFFLINE)], [0, 1, 1]);
+
+  device.online = true;
+  assert.equal(signIn.step().step, 'starting');
+  signIn.ready = false; // as after a loss of the internet
+  device.online = false;
+  assert.deepEqual([lookOffline(MAX_OFFLINE - 1), lookOffline(1)], [1, 2], 'counted anew');
 });
 
 test('SignIn: when LINE has lost the internet, it is started anew once that is back', () => {
