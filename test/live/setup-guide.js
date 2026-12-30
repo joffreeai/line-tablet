@@ -47,7 +47,11 @@ function openPorts() {
 const THIS_COMPUTER = /(?: 127\.0\.0\.1| ::1|^0100007F|^0{24}01000000|^0{16}FFFF00000100007F)$/;
 
 // Before you start
-if (isWindows) inShell('powershell', blocksOf('Before you start')[2]);
+if (isWindows) {
+  const [, isOn, turnOn] = blocksOf('Before you start');
+  inShell('powershell', turnOn);
+  assert.equal(inShell('powershell', isOn).stdout.trim(), '1');
+}
 assert.equal(run('git', ['--version']).status, 0);
 assert.ok(Number(run('java', ['-version']).stderr.match(/version "(\d+)/)[1]) >= 17);
 

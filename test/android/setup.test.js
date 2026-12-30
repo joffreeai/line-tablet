@@ -370,6 +370,8 @@ function makeInstallRig(t, opts = {}) {
 
 test('installLine: all good from .xapk (updates existing LINE without uninstall, cleans up unpack dir, picks newest build-tools)', async (t) => {
   const rig = makeInstallRig(t, { beforeVersion: '15.9.0', afterVersion: '16.1.0' });
+  fs.mkdirSync(path.join(rig.state, 'install'));
+  fs.writeFileSync(path.join(rig.state, 'install/other.apk'), 'of one that was cut off');
   const res = await installLine(rig.device, rig.xapk, {
     env: { JAVA_HOME: rig.javaHome, PATH: '/usr/bin' },
     certificates: TEST_CERTS,
@@ -377,6 +379,7 @@ test('installLine: all good from .xapk (updates existing LINE without uninstall,
   });
 
   assert.deepEqual(res, { before: '15.9.0', line: '16.1.0' });
+  assert.deepEqual(rig.installed().map(([name]) => name), ['base.apk', 'config.arm64_v8a.apk']);
   assert.equal(fs.existsSync(rig.unpackDirSeen()), false);
   assert.ok(rig.unpackDirSeen().startsWith(rig.state));
 
@@ -393,6 +396,10 @@ test('installLine: all good from .xapk (updates existing LINE without uninstall,
   const installCall = rig.calls.find((c) => c.args.includes('install-multiple'));
   assert.ok(installCall.args.includes('-r'));
   assert.equal(installCall.opts.timeout, 600_000);
+
+  // The tablet's settings come first: a `create` that was cut off has not made them.
+  const settings = rig.calls.findIndex((c) => c.args[2] === 'shell' && c.args[3].includes('heads_up_notifications_enabled 0'));
+  assert.ok(settings >= 0 && settings < rig.calls.indexOf(installCall));
   assert.equal(
     rig.calls.some((c) => c.args.includes('uninstall')),
     false,

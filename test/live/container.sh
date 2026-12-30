@@ -1,6 +1,6 @@
 #!/bin/bash
-# Makes a Debian or Ubuntu that has only its base system ready for docs/setup.md: a user with sudo runs the guide's own
-# lines for it. Then setup-guide.js goes through the rest. Only for a container: .github/workflows/test.yml runs it.
+# Goes through docs/setup.md on a Debian or Ubuntu that has only its base system, as a user with sudo: first the guide's
+# own lines for what it needs, and then setup-guide.js. Only for a container: .github/workflows/test.yml runs it.
 set -euo pipefail
 
 apt-get update
@@ -9,10 +9,15 @@ groupadd --non-unique --gid "$(stat --format %g /dev/kvm)" kvm # it is there whe
 useradd --create-home anna
 echo 'anna ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/anna
 
-# Each time as if anna had just logged in.
-as_anna() { sudo --login --user anna env CI=true PATH="/node/bin:$PATH" bash -c "$1"; }
+# Runs the guide's line that begins like this, as if anna had just logged in. Nobody is here to answer apt.
+as_anna() {
+  line=$(grep "^$1" /repo/docs/setup.md)
+  sudo --login --user anna bash -c "${line/apt install/apt install --yes}"
+}
 
-line=$(grep '^sudo apt install ' /repo/docs/setup.md)
-as_anna "${line/apt install/apt install --yes}"
-as_anna "$(grep '^sudo gpasswd ' /repo/docs/setup.md)"
-as_anna 'node /repo/test/live/setup-guide.js'
+. /etc/os-release
+as_anna 'sudo apt update '
+[ "$VERSION_ID" = 26.04 ] || as_anna 'curl .*nodesource' # the guide says that its own Node is new enough
+as_anna 'sudo apt install nodejs$'
+as_anna 'sudo gpasswd '
+sudo --login --user anna env CI=true node /repo/test/live/setup-guide.js

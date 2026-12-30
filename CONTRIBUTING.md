@@ -30,7 +30,7 @@ Pull requests and setup reports are welcome.
 | `line-tablet install` | 1 minute | 5 minutes |
 | A start | half a minute | 1 to 2 minutes |
 
-**On every change,** GitHub runs the tests on a Mac, Linux and Windows, with Node 22 and 26. On Linux and Windows it also does steps 2 and 3 of the setup with the commands as they stand in the guide, and turns the tablet on and off. LINE is not in that, because its package may not be passed on.
+**On every change,** GitHub runs the tests on a Mac, Linux and Windows, with Node 22 and 26. On Windows Server 2025, and on Ubuntu 24.04, Ubuntu 26.04 and Debian 13 with nothing but their base system, it also goes through the setup up to step 3, with the commands as they stand in the guide, and turns the tablet on and off. LINE is not in that, because its package may not be passed on. The `winget` lines were tried once, in December 2026.
 
 **LINE's Mac app:** [on its own page](docs/mac-app.md#what-is-tested).
 

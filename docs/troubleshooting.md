@@ -10,9 +10,9 @@ Google's emulator needs the right to run a virtual computer. It says itself whet
 
 | It says | Why | Do |
 |---|---|---|
-| **On Linux:** `This user doesn't have permissions to use KVM (/dev/kvm).` | The user is not in the group `kvm`, or has not logged in again since | **User:** `sudo gpasswd -a "$USER" kvm`, then log out of the computer and in again. If that does not help, restart it |
+| **On Linux:** `This user doesn't have permissions to use KVM (/dev/kvm).` | Your sandbox forbids it. Or the user is not in the group `kvm`, or has not logged in again since | Run it outside the sandbox. If it says the same there, **User:** `sudo gpasswd -a "$USER" kvm`, then log out of the computer and in again. If that does not help, restart it |
 | `/dev/kvm is not found: VT disabled in BIOS or KVM kernel module not loaded`, or `KVM requires a CPU that supports vmx or svm` | Virtualization is off in the computer's firmware. Or this Linux is itself a virtual computer, and its host does not pass virtualization on | **User:** turn it on in the firmware (BIOS or UEFI). It is called VT-x with Intel, and SVM or AMD-V with AMD. For a virtual computer, turn on "nested virtualization" in its host |
-| `error while loading shared libraries: libX11.so.6` | A Linux without a desktop does not have this library | **User:** `sudo apt install libx11-6` |
+| `error while loading shared libraries: libX11.so.6`, or in `details.said` of a command `Could not open libX11-xcb.so.1, give up` | A Linux without a desktop does not have these libraries | **User:** `sudo apt install libx11-6 libx11-xcb1` |
 | **On Windows:** `Android Emulator hypervisor driver is not installed on this machine`, `WHPX is either not available or not installed.`, or something with `Hyper-V detected` | "Windows Hypervisor Platform" is off, or Windows has not restarted since it was turned on | **User:** the line for Windows in [Before you start](setup.md#before-you-start), and then a restart |
 | `WHPX: No accelerator found`, or `Android Emulator requires an Intel or AMD processor with virtualization extension support.` | Virtualization is off in the computer's firmware. The Task Manager shows it: **Performance**, **CPU**, "Virtualization" | **User:** turn it on in the firmware, as above |
 | `… is installed and usable.`, or on a Mac `Hypervisor.Framework …` | This part is in order | See below |
@@ -21,7 +21,7 @@ When that is in order, and a command still says `TABLET_START_FAILED`, the end o
 
 | It says | Why | Do |
 |---|---|---|
-| `Not enough space to create userdata partition. Available: 6754.43 MB …, need 9830.40 MB.` | For its first start, the tablet wants 10 GB free on the disk | **User:** make room |
+| `Not enough space to create userdata partition. Available: 6754.43 MB …, need 9830.40 MB.` | For its first start, the tablet wants 10 GB free on the disk with the user's home folder | **User:** make room. Then run the command again |
 | `Running multiple emulators with the same AVD is an experimental feature` | Something else has started this tablet already, such as Android Studio | End it there |
 | `Available system RAM is not enough to run avd` | The memory is full | **User:** close some programs |
 
@@ -50,6 +50,7 @@ When that is in order, and a command still says `TABLET_START_FAILED`, the end o
 | "Still there?" | LINE has made 40 codes, and nobody has scanned one | **User:** click the button |
 | LINE on the phone refuses | **Allow login** is off there | **User:** turn it on, as in [step 5](setup.md#5-sign-in) |
 | LINE on the phone says that the code is not valid | It has just changed, as it does every 30 seconds | **User:** scan the one that the page shows now |
+| The page shows a number, but the phone does not ask for one | LINE on the phone has missed it | **User:** close LINE on the phone, open it again, and scan the code once more |
 | The page shows LINE's screen in place of a code | LINE wants something more, such as a number on the phone | **User:** do what it says there, on the phone |
 | LINE is gone from the user's Android tablet | LINE allows one Android device beside the phone | The user chooses which of the two has it |
 

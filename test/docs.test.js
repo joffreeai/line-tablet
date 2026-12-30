@@ -191,7 +191,7 @@ test('the set-up installs what the program looks for, where it looks', () => {
   const blocks = blocksOf("2. Install Android's tools");
   for (const [i, [platform, arch]] of [['darwin', 'arm64'], ['linux', 'x64'], ['win32', 'x64']].entries()) {
     const { sdk, image } = hostOf({ platform, arch, env, home: '$HOME' });
-    assert.ok(blocks[i].includes(` "${image.replaceAll('/', ';')}"\n`), platform);
+    assert.ok(blocks[i].includes(` "${image.replaceAll('/', ';')}"`), platform);
     assert.ok(blocks[i].replaceAll('\\', '/').includes(sdk.replaceAll('\\', '/')), platform);
   }
 });
