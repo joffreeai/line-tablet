@@ -242,6 +242,8 @@ test('the numbers in the texts are those of the code', () => {
       'docs/how-it-works.md': 'not over after # minutes',
       'docs/troubleshooting.md': 'took more than # minutes',
     }],
+    [constant('lib/android/commands.js', 'RENEW_MS') / 1000, { 'docs/how-it-works.md': 'after # seconds without an answer' }],
+    [constant('lib/android/commands.js', 'ONLINE_MS') / 60_000, { 'docs/how-it-works.md': 'After # minutes it gives up' }],
     [constant('lib/android/cli.js', 'TURN_S') / 60, {
       'SKILL.md': 'waits for its turn, # minutes at most',
       'lib/android/cli.js': 'waits for its turn, up to # minutes',
