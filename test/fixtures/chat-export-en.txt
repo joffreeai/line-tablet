@@ -1,0 +1,13 @@
+[LINE] Chat history with Sample Print Shop
+Saved on: 2026/11/13 18:40
+
+2026/11/12(Thu)
+07:55	Jane Doe	Hello, could you quote 100 cards?
+09:01	Sample Print Shop	"Sure.
+Paper A: NT$500
+Paper B: NT$650"
+PM 03:12	Jane Doe	"He said ""OK"" and left"
+
+2026/11/13(Fri)
+上午09:05	Sample Print Shop	[Photo]
+12:00 AM	Jane Doe	Midnight test

@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+# Never commit what the tools give: chats, logs, dumps and pictures of the screen go to the caller's --log-dir.
+*.png
+*.jpg
+*.jpeg
+*.log
+*.jsonl
+_private/
+logs/
+ax-dump-*.json
+read-*.txt
+# The pictures of the guides are the only ones here.
+!docs/images/*.png
+# Names that must never be in a file here, for the tests on one computer: see test/docs.test.js.
+.private-names
