@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-// An invented film file: an MP4's boxes with a header that says how long it is, and no pictures.
+// An invented video file: an MP4's boxes with a header that says how long it is, and no pictures.
 
 const box = (type, ...parts) => {
   const body = Buffer.concat(parts);
@@ -29,8 +29,8 @@ function mvhd(seconds, { units = 1000, version = 0 } = {}) {
   return box('mvhd', b);
 }
 
-export function writeFilm(file, seconds, { units, version, headerLast = false, wideData = false, header = true } = {}) {
-  const data = Buffer.from('invented film data');
+export function writeVideo(file, seconds, { units, version, headerLast = false, wideData = false, header = true } = {}) {
+  const data = Buffer.from('invented video data');
   const mdat = wideData ? wideBox('mdat', data) : box('mdat', data);
   const moov = box('moov', box('udta', Buffer.from('x')), ...(header ? [mvhd(seconds, { units, version })] : []));
   fs.writeFileSync(file, Buffer.concat([box('ftyp', Buffer.from('isom')), ...(headerLast ? [mdat, moov] : [moov, mdat])]));

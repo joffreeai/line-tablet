@@ -495,14 +495,14 @@ const repeats = (() => {
   const day = (label) => ({ kind: 'day', text: label });
   const shop = (more) => ({ mine: false, sender: 'Shop', ...more });
   const card = (words, time, height) => ({ kind: 'card', text: words, time, height, ...shop() });
-  const film = (time) => ({ kind: 'video', length: '00:20', time, ...shop() });
+  const video = (time) => ({ kind: 'video', length: '00:20', time, ...shop() });
   const photo = (time, more) => ({ kind: 'photo', time, ...shop(more) });
   const link = (more) => text('The winter sale ends on Friday', '9:00 AM', shop(more));
   const sale = (more) => [card('A new shop', '9:00 AM', 300), photo('9:01 AM', { mine: true, ...more }), card('Winter sale', '9:02 AM', 1500)];
   const morning = [text('OK', '9:00 AM', shop({ grows: 60 })), text('This reminder comes every morning', '9:01 AM', shop()), text('And this one, with a link to a page', '9:02 AM', { grows: 460 }), text('OK', '9:03 AM', shop())];
   return {
     'what was read while it turned back tells where it is': {
-      messages: [day('Today'), film('8:59 AM'), link({ grows: 125 }), card('Winter sale', '9:01 AM', 1500), link(), card('Winter sale', '9:01 AM', 300)],
+      messages: [day('Today'), video('8:59 AM'), link({ grows: 125 }), card('Winter sale', '9:01 AM', 1500), link(), card('Winter sale', '9:01 AM', 300)],
     },
     'a page that disagrees with the rows shows that the one before was put wrongly': {
       drags: { 8: 'late' },
@@ -511,7 +511,7 @@ const repeats = (() => {
     'a page is not where the drag can hardly have put it': {
       drags: { 1: 'late' },
       messages: [
-        day('Dec 24'), text('Something else, and with a link', '9:12 AM', shop({ grows: 460 })), ...morning, text('OK', '9:10 AM', { grows: 460 }), film('9:11 AM'), photo('9:12 AM', { mine: true, height: 90 }),
+        day('Dec 24'), text('Something else, and with a link', '9:12 AM', shop({ grows: 460 })), ...morning, text('OK', '9:10 AM', { grows: 460 }), video('9:11 AM'), photo('9:12 AM', { mine: true, height: 90 }),
         ...morning, text('OK', '9:10 AM'), text('That was all for this morning', '9:11 AM'),
         day('Today'), ...morning, photo('9:10 AM', { mine: true, grows: 460 }), card('A new shop', '9:10 AM', 300),
       ],
@@ -520,7 +520,7 @@ const repeats = (() => {
       drags: { 3: 'lost', 4: 'lost' },
       messages: [
         day('Dec 16'), photo('9:00 AM'), text('Thanks!', '9:10 AM', shop({ grows: 230 })), text('See you at the opening of the shop', '9:12 AM', shop()), day('Dec 24'), photo('9:00 AM'),
-        day('Dec 25'), photo('9:00 AM'), film('9:10 AM'), { kind: 'file', text: 'quote.pdf', time: '9:11 AM', ...shop() }, day('Dec 26'), photo('9:00 AM'), day('Dec 27'), photo('9:00 AM'), text('OK', '9:10 AM', shop()),
+        day('Dec 25'), photo('9:00 AM'), video('9:10 AM'), { kind: 'file', text: 'quote.pdf', time: '9:11 AM', ...shop() }, day('Dec 26'), photo('9:00 AM'), day('Dec 27'), photo('9:00 AM'), text('OK', '9:10 AM', shop()),
       ],
     },
   };
@@ -719,15 +719,15 @@ test('sendText: the same words from somebody else, or in another chat, do not co
 
 test('a send is confirmed also when it takes minutes, and when somebody else writes right after it', () => {
   const { tablet, line, commit } = chatWith([text('Before', '9:40 PM')]);
-  tablet.putFile('/x/film.mp4', 'film.mp4');
-  tablet.filmLength = '00:58';
+  tablet.putFile('/x/video.mp4', 'video.mp4');
+  tablet.videoLength = '00:58';
   const { send } = tablet;
   tablet.send = function sendAndGetAnAnswer(message) {
-    this.seconds += 200; // LINE gives a film the time at which it has gone out
+    this.seconds += 200; // LINE gives a video the time at which it has gone out
     send.call(this, message);
     this.chat.messages.push(text('On my way', '9:53 PM', { mine: false, sender: 'Lee' }));
   };
-  assert.equal(line.sendPicture({ name: 'film.mp4', size: 9_000_000, seconds: 58.4 }, commit).time, '21:52');
+  assert.equal(line.sendPicture({ name: 'video.mp4', size: 9_000_000, seconds: 58.4 }, commit).time, '21:52');
 });
 
 test('sendFile: through Android\'s window to the outbox, whatever folder it shows first', () => {
@@ -775,14 +775,14 @@ test('sendPicture: a photo goes in its original quality; one of the same minute 
   assert.ok(tablet.chat.messages.at(-1).arrived <= tablet.looks, 'it waited for the new one');
 });
 
-test('sendPicture: a film is known by its length, before it is sent and after', () => {
-  const film = { name: 'film.mp4', size: 9_000_000, seconds: 58.4 };
+test('sendPicture: a video is known by its length, before it is sent and after', () => {
+  const video = { name: 'video.mp4', size: 9_000_000, seconds: 58.4 };
   const send = ({ tablet, line, commit }, inGallery, inChat = inGallery) => {
-    tablet.putFile('/x/film.mp4', 'film.mp4');
-    Object.assign(tablet, { filmLength: inGallery, sentLength: inChat });
-    return line.sendPicture(film, commit).length;
+    tablet.putFile('/x/video.mp4', 'video.mp4');
+    Object.assign(tablet, { videoLength: inGallery, sentLength: inChat });
+    return line.sendPicture(video, commit).length;
   };
-  // LINE can cut a film that it encodes anew a little shorter.
+  // LINE can cut a video that it encodes anew a little shorter.
   for (const shown of ['00:58', '00:57', '00:59']) assert.equal(send(chatWith([]), shown), shown);
 
   const another = chatWith([]);
@@ -794,23 +794,23 @@ test('sendPicture: a film is known by its length, before it is sent and after', 
   assert.equal(changed.tablet.sent.length, 1);
 });
 
-test('sendPicture: with another picture or a film on the tablet, or in a dry run, nothing is sent', () => {
+test('sendPicture: with another picture or a video on the tablet, or in a dry run, nothing is sent', () => {
   const file = { name: 'card.png', size: 1000, seconds: null };
   const two = chatWith([]);
   two.tablet.putFile('/x/card.png', 'card.png');
   two.tablet.otherPictures = 1;
   assert.throws(() => two.line.sendPicture(file, two.commit), { code: 'TABLET_SCREEN' });
 
-  const film = chatWith([]);
-  film.tablet.putFile('/x/film.mp4', 'film.mp4');
-  film.tablet.filmLength = '00:58';
-  assert.throws(() => film.line.sendPicture(file, film.commit), { code: 'TABLET_SCREEN' });
-  assert.equal(film.tablet.picked, null);
+  const video = chatWith([]);
+  video.tablet.putFile('/x/video.mp4', 'video.mp4');
+  video.tablet.videoLength = '00:58';
+  assert.throws(() => video.line.sendPicture(file, video.commit), { code: 'TABLET_SCREEN' });
+  assert.equal(video.tablet.picked, null);
 
   const dry = chatWith([]);
   dry.tablet.putFile('/x/card.png', 'card.png');
   assert.equal(dry.line.sendPicture(file, null), null);
-  for (const { tablet, commits } of [two, film, dry]) assert.deepEqual([tablet.sent, commits], [[], []]);
+  for (const { tablet, commits } of [two, video, dry]) assert.deepEqual([tablet.sent, commits], [[], []]);
 });
 
 test('leave: no chat stays open, LINE goes to the background, and it is never an error', () => {

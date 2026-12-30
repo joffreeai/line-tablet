@@ -26,7 +26,7 @@ They apply to everyone, person or agent, who changes `line-tablet`. If your user
 ## With the real LINE
 
 - Send only to your own Keep Memo. Read only the chats that their owner has named, and add no friend.
-- **Never past the sign-in on a second computer** with an account that is in use: LINE allows one Android device beside the phone, so the first tablet would lose the account.
+- **Never past the sign-in on a second computer** with an account that is in use: LINE allows one Android device besides the phone, so the first tablet would lose the account.
 - Other agents may use the same tablet at any time. The commands of `line-tablet` take turns by themselves. Before you use `adb` by hand, look whether one is at work: `tablet/ui.lock`, in the folder that `stateDir` in `lib/state.js` names.
 - Turn the tablet off with `line-tablet stop`. Never kill the emulator: LINE's newest data would be lost.
 - Never send again after `SEND_UNCONFIRMED`. A message without a time beside it is still on its way, and LINE sends it by itself, even hours later.
@@ -43,7 +43,8 @@ LINE's Mac app tells programs little about its window, so this tool works from t
 - **The Swift program decides nothing.** It reports and acts. The one exception is `enter-if-value`, which compares the input box once more and presses Enter in the same call, so that nothing can change in between.
 - **Where a click lands is for macOS's window server to say** (`windowHit`), and not the list of windows: other programs keep invisible windows on top.
 - **Check what a path found.** LINE moves its controls around, so a control found by its place must also have the right role.
-- **A film's bubble shows its length, and a photo's only its time,** never the name of the file. `lib/file-bubble.js` goes by these.
+- **A video's bubble shows its length, and a photo's only its time,** never the name of the file. `lib/file-bubble.js` goes by these.
+- **Build a changed `native/line-ax.swift` into a file of its own:** `xcrun swiftc -O -o FILE native/line-ax.swift`, and run `line-desktop` with `LINE_DESKTOP_HELPER=FILE`. Otherwise it takes the place of the one that is in use, and the next command has to wait for a new build.
 - When LINE looks different, run `line-desktop ax-dump --log-dir D`, compare, and change `lib/ui-map.js`. Never commit a dump.
 
 ## Texts

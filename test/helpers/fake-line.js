@@ -411,22 +411,22 @@ export class FakeLine extends FakeDevice {
     const own = this.outbox.filter((name) => /\.(png|jpe?g|mp4)$/i.test(name));
     const all = [...own, ...Array.from({ length: this.otherPictures }, (_, i) => `other-${i}.png`)];
     const boxes = all.flatMap((name, i) => {
-      const isFilm = /mp4$/i.test(name);
+      const isVideo = /mp4$/i.test(name);
       const box = el('chat_ui_gallery_item_checkbox_content', [340 + i * 150, 960, 380 + i * 150, 1000], {
-        desc: isFilm ? 'Video checkbox' : 'Photo checkbox',
+        desc: isVideo ? 'Video checkbox' : 'Photo checkbox',
         tap: () => (this.picked = { name, isOriginal: false }),
       });
-      return isFilm ? [box, el('chat_ui_gallery_item_video_duration_text', [340 + i * 150, 1090, 380 + i * 150, 1110], { text: this.filmLength })] : [box];
+      return isVideo ? [box, el('chat_ui_gallery_item_video_duration_text', [340 + i * 150, 1090, 380 + i * 150, 1110], { text: this.videoLength })] : [box];
     });
     if (!this.picked) return boxes;
-    const isFilm = /mp4$/i.test(this.picked.name);
-    const message = isFilm ? { kind: 'video', length: this.sentLength ?? this.filmLength } : { kind: 'photo', isOriginal: this.picked.isOriginal };
+    const isVideo = /mp4$/i.test(this.picked.name);
+    const message = isVideo ? { kind: 'video', length: this.sentLength ?? this.videoLength } : { kind: 'photo', isOriginal: this.picked.isOriginal };
     return [
       ...boxes,
       el('chat_ui_attach_gallery_send_button_count_text', [400, 900, 500, 930], { text: '1 selected' }),
       el('chat_ui_attach_gallery_original_button', [520, 900, 620, 930], {
         state: this.picked.isOriginal ? ['SELECTED'] : [],
-        tap: () => (this.picked = { ...this.picked, isOriginal: !isFilm && !this.picked.isOriginal }),
+        tap: () => (this.picked = { ...this.picked, isOriginal: !isVideo && !this.picked.isOriginal }),
       }),
       el('chat_ui_attach_gallery_send_button', [740, 900, 790, 940], { desc: 'Send item', tap: () => this.send(message) }),
     ];

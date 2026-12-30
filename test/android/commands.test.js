@@ -9,7 +9,7 @@ import { REPO_ROOT } from '../../lib/logdir.js';
 import { readRecords } from '../../lib/sendlog.js';
 import { FakeLine } from '../helpers/fake-line.js';
 import { HOSTS, tempDir } from '../helpers/fake-tablet.js';
-import { writeFilm } from '../helpers/film.js';
+import { writeVideo } from '../helpers/video.js';
 
 // line-tablet's commands from the command line to the fake LINE. All chats are invented.
 
@@ -41,7 +41,7 @@ function files(...names) {
   const dir = tempDir('files');
   return names.flatMap((name) => {
     const file = path.join(dir, name);
-    if (name.endsWith('.mp4')) writeFilm(file, name.startsWith('long') ? 301 : 20);
+    if (name.endsWith('.mp4')) writeVideo(file, name.startsWith('long') ? 301 : 20);
     else fs.writeFileSync(file, `invented: ${name}`);
     return ['--file', file];
   });
@@ -280,12 +280,12 @@ test('on Windows a message comes from a file only: the shells there can change o
   assert.equal(tablet.called('start'), 0);
 });
 
-test('send-files: a file under its name, a film in the chat, and a photo as a file or, with --inline, in the chat', async () => {
+test('send-files: a file under its name, a video in the chat, and a photo as a file or, with --inline, in the chat', async () => {
   const { tablet, logDir, run, log } = setup();
-  tablet.filmLength = '00:20';
+  tablet.videoLength = '00:20';
   const args = ['send-files', '--chat', 'Lee', '--log-dir', logDir];
-  const sent = await run(...args, ...files('quote (1).pdf', 'film.mp4', 'card.png'), '--key', 'k1');
-  assert.deepEqual([sent.result, sent.files], ['sent', ['quote (1).pdf', 'film.mp4', 'card.png']]);
+  const sent = await run(...args, ...files('quote (1).pdf', 'video.mp4', 'card.png'), '--key', 'k1');
+  assert.deepEqual([sent.result, sent.files], ['sent', ['quote (1).pdf', 'video.mp4', 'card.png']]);
   assert.deepEqual(tablet.sent, [
     { to: 'Lee', kind: 'file', text: 'quote (1).pdf' },
     { to: 'Lee', kind: 'video', length: '00:20' },
@@ -296,14 +296,14 @@ test('send-files: a file under its name, a film in the chat, and a photo as a fi
 
   assert.equal((await run(...args, ...files('card.png'), '--inline', '--key', 'k2')).result, 'sent');
   assert.equal(tablet.sent.at(-1).kind, 'photo');
-  assert.equal((await run(...args, ...files('film.mp4', 'quote.pdf'), '--inline', '--key', 'k3')).error.code, 'USAGE');
+  assert.equal((await run(...args, ...files('video.mp4', 'quote.pdf'), '--inline', '--key', 'k3')).error.code, 'USAGE');
   assert.equal(tablet.sent.length, 4);
 });
 
-test('send-files: LINE takes no film of more than 5 minutes into a chat, so it goes as a file', async () => {
+test('send-files: LINE takes no video of more than 5 minutes into a chat, so it goes as a file', async () => {
   const { tablet, logDir, run } = setup();
-  assert.equal((await run('send-files', '--chat', 'Lee', ...files('long film.mp4'), '--key', 'k1', '--log-dir', logDir)).result, 'sent');
-  assert.deepEqual(tablet.sent, [{ to: 'Lee', kind: 'file', text: 'long film.mp4' }]);
+  assert.equal((await run('send-files', '--chat', 'Lee', ...files('long video.mp4'), '--key', 'k1', '--log-dir', logDir)).result, 'sent');
+  assert.deepEqual(tablet.sent, [{ to: 'Lee', kind: 'file', text: 'long video.mp4' }]);
 });
 
 test('send-files: a second try with the same key goes on after the last file that went out', async () => {

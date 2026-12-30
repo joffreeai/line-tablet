@@ -177,9 +177,9 @@ test('placeAfter: equal rows are told apart by where they stand', () => {
   assert.equal(placeAfter(page, [row('new', 100)], [100], edges), null);
   assert.equal(placeAfter([], page, [100], edges), null);
 
-  const film = (more) => ({ kind: 'video', length: '00:20', time: '21:49', top: 100, bottom: 300, ...more });
-  assert.equal(placeAfter([film()], [film({ time: undefined })], [0], EDGES), 0, 'cut off, so without its time');
-  for (const other of [{ length: '00:40' }, { time: '21:50' }, { mine: false }]) assert.equal(placeAfter([film({ mine: true })], [film(other)], [0], EDGES), null);
+  const video = (more) => ({ kind: 'video', length: '00:20', time: '21:49', top: 100, bottom: 300, ...more });
+  assert.equal(placeAfter([video()], [video({ time: undefined })], [0], EDGES), 0, 'cut off, so without its time');
+  for (const other of [{ length: '00:40' }, { time: '21:50' }, { mine: false }]) assert.equal(placeAfter([video({ mine: true })], [video(other)], [0], EDGES), null);
   const chat = { title: 'Lee', members: 3, about: '2 messages found.', unread: 1, preview: 'Hi', top: 100, bottom: 168 };
   for (const other of [{ title: 'Kim' }, { members: 4 }, { about: '1 message found.' }]) assert.equal(placeAfter([chat], [{ ...chat, ...other }], [0], EDGES), null);
   assert.equal(placeAfter([chat], [{ ...chat, unread: 2, preview: 'Hi again' }], [0], EDGES), 0, 'a new message came in between');

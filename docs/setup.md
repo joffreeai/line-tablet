@@ -2,9 +2,9 @@
 
 For a coding agent that sets this up with its user, on a Mac, Windows or Linux. It takes about half an hour, and most of that is downloads. First install [what it needs](#before-you-start), then do six steps: [get the program](#1-get-the-program), [install Android's tools](#2-install-androids-tools), [make the tablet](#3-make-the-tablet), [install LINE](#4-install-line), [sign in](#5-sign-in), and [try it](#6-try-it).
 
-- **Do the steps in their order, one at a time.** Say in a sentence what each is for. A step is over when what stands behind **Done when** is true: check it before you begin the next one.
+- **Do the steps in their order, one at a time.** Say in a sentence what each is for. A step is finished when its **Done when** is true: check that before you begin the next one.
 - **Agent:** marks what you do. **User:** marks what only the user may do: ask for it, and wait until it is done. When a command needs `sudo` or an administrator, the user runs it.
-- **Tell the user first what you need them for:** some questions now, the installers of what is missing (on Windows and Linux perhaps with a restart), a licence (step 2), a download (step 4) and their phone (step 5). They can stop after any step, and go on another day.
+- **Tell the user first what you need them for:** some questions now, the installers of what is missing (on Windows and Linux perhaps with a restart), a license (step 2), a download (step 4) and their phone (step 5). They can stop after any step, and go on another day.
 - **Speak the user's language.** What this program prints is in English, so say what it means. The settings on the user's screen have names in their language: [here they are in Traditional Chinese](#names-in-traditional-chinese).
 - **After a restart, or in a new session,** see [where to go on](#where-to-go-on).
 
@@ -20,7 +20,7 @@ Each of its commands prints one JSON object. When `ok` is `false`, `error.action
 
 **Agent:** find out before you install anything. In these cases, stop, and tell the user why:
 
-- **The processor is another one.** A Mac needs Apple silicon (`uname -sm` says `Darwin arm64`). Linux and Windows need an Intel or AMD processor (`uname -sm` says `Linux x86_64`, or `$env:PROCESSOR_ARCHITECTURE` in PowerShell `AMD64`).
+- **It has a different processor.** A Mac needs Apple silicon (`uname -sm` says `Darwin arm64`). Linux and Windows need an Intel or AMD processor (`uname -sm` says `Linux x86_64`, or `$env:PROCESSOR_ARCHITECTURE` in PowerShell `AMD64`).
 - **You run in the cloud or in a container,** and not on the user's own computer. The tablet keeps the user's chats where it runs. The user needs an agent on their own computer.
 - **You run in WSL,** the Linux inside Windows (`uname -r` says `microsoft`). It is not tested. The user needs an agent in Windows itself.
 - **There is too little room.** It needs 16 GB free on the disk with the user's home folder. When it is set up, it takes some 8 GB of them. While the tablet is on, it takes 2 GB of memory on a Mac, and 3 GB on Windows and Linux.
@@ -29,8 +29,8 @@ Each of its commands prints one JSON object. When `ok` is `false`, `error.action
 And some things may be in the way. Ask the user about them:
 
 - **An administrator's rights.** On Windows and Linux, the user needs them to install what is missing, and to let the computer run a virtual one.
-- **Other people on this computer.** While the tablet is on, [every program and user of the computer can work it](security.md#on-your-computer). So don't set it up on one that other people use.
-- **LINE on an Android tablet.** LINE allows an account one Android device beside the phone. If the user has LINE on an Android tablet, or on a second Android phone, that one gets signed out. LINE on an iPad, a Mac or Windows stays signed in.
+- **Other people on this computer.** While the tablet is on, [any program and any user on the computer can control it](security.md#on-your-computer). So don't set it up on one that other people use.
+- **LINE on an Android tablet.** LINE allows an account one Android device besides the phone. If the user has LINE on an Android tablet, or on a second Android phone, that one gets signed out. LINE on an iPad, a Mac or Windows stays signed in.
 - **LINE's terms.** LINE does not support emulators, and its terms let it block or delete an account that is used in a way it does not allow. Show the user [what they say](security.md#lines-terms), and let them decide.
 - **Your sandbox.** Codex, for one, runs your commands without the network, and lets them write only inside the project. These steps need the network, `127.0.0.1` and, on Linux, `/dev/kvm`. They write into the system's temporary folder and, in the user's home folder, into `.agents`, `.claude`, `.android`, `line-tablet-log`, the folder of Android's tools and, on Linux, `.local/state`. Each later command of `line-tablet` needs the same. So ask the user to let you run all of them outside the sandbox. That goes for the checks too: inside, they can miss what is there.
 
@@ -52,15 +52,15 @@ And some things may be in the way. Ask the user about them:
 
 ## Before you start
 
-**Agent:** check what is there, and install the rest, but for what the table gives to the **User**. When an installer asks something, the user answers.
+**Agent:** check what is there, and install the rest, except what the table marks with **User:**. When an installer asks something, the user answers.
 
 | Needed | On a Mac | On Windows | On Debian and Ubuntu |
 |---|---|---|---|
 | **Git.** `git --version` | **User:** a window asks to install the command line developer tools. Click **Install** | `winget install --source winget Git.Git` | **User:** [the first line](#on-linux) |
 | **Node 22** or newer. `node --version` | `brew install node`, or its installer from [nodejs.org](https://nodejs.org/en/download) | `winget install --source winget OpenJS.NodeJS.LTS` | **User:** [see below](#on-linux) |
 | **Java 17** or newer, for step 4. `java -version` | `brew install openjdk`. After that, `java` still says that there is none, but `line-tablet` finds it. Or the installer from [adoptium.net](https://adoptium.net) | `winget install --source winget EclipseAdoptium.Temurin.21.JRE` | **User:** [the first line](#on-linux) |
-| **curl, unzip,** and three libraries: **libX11** and **libX11-xcb** for Google's emulator, **libatomic** for Node 26 | They are there | It needs no more | **User:** [the first line](#on-linux) |
-| **The right to run a virtual computer** | It is there | **User:** [see below](#on-windows) | **User:** [see below](#on-linux) |
+| **curl, unzip,** and three libraries: **libX11** and **libX11-xcb** for Google's emulator, **libatomic** for Node 26 | Already there | Nothing more | **User:** [the first line](#on-linux) |
+| **The right to run a virtual computer** | Already there | **User:** [see below](#on-windows) | **User:** [see below](#on-linux) |
 
 **Every new shell has to find `node`,** also in later sessions. With a version manager such as nvm, some don't. If an older one is there, see where it comes from (`which -a node`, or `where.exe node` on Windows), and update it there. A second one could stay hidden behind it.
 
@@ -142,9 +142,9 @@ New-Item -ItemType Junction "$HOME/.claude/skills/line-tablet" -Target "$HOME/.a
 
 They are Google's own, and free. The download is 1.4 GB on a Mac, and 2.2 GB on Windows and Linux.
 
-**User:** read [the licence of Android's tools](https://developer.android.com/studio/terms), and say whether you accept it. The next command accepts it for you, without asking.
+**User:** read [the license for Android's tools](https://developer.android.com/studio/terms), and say whether you accept it. The next command accepts it for you, without asking.
 
-**Agent:** run the lines for this system, all together. They put the tools where Android Studio has them too, so what is there already stays. They can be run twice without harm: so when something fails, such as a download, run them all again.
+**Agent:** run the lines for this system, all together. They put the tools where Android Studio keeps them too, and leave alone what is there already. They can be run twice without harm: so when something fails, such as a download, run them all again.
 
 **On a Mac:**
 
@@ -217,7 +217,7 @@ This is the right file for every computer: with an Intel or AMD processor, the t
 
 ## 5. Sign in
 
-The tablet becomes one more device of the user's LINE account, as LINE on a computer is one. The phone stays the main device. If the user has LINE on an Android tablet, it is signed out there now: say so once more.
+The tablet becomes an extra device on the user's LINE account, just as LINE on a computer is one. The phone stays the main device. If the user has LINE on an Android tablet, it is signed out there now: say so once more.
 
 **Agent:** run `line-tablet sign-in` in the background. Within half a minute it prints a link, such as `http://127.0.0.1:51734/Vb3kq0ZxT1aM/`, on the error output. Give the user that link. It opens on this computer only. The command goes on running, and ends with its JSON object when LINE is signed in.
 
@@ -229,7 +229,7 @@ The tablet becomes one more device of the user's LINE account, as LINE on a comp
 
 **When the user sits at another computer,** for example because this one is a server: run `line-tablet sign-in --port 8765` here. The user runs `ssh -L 8765:127.0.0.1:8765 THIS-COMPUTER` there, and opens the link there.
 
-**When the user can't do it now,** stop the command. That does no harm, and as long as it runs, no other one can use the tablet.
+**When the user can't do it now,** stop the command. That does no harm. As long as it runs, no other command can use the tablet.
 
 **Done when** the command ends with `"status": "signed-in"`.
 
@@ -261,8 +261,8 @@ If it says `CHAT_NOT_FOUND`, the user writes something into Keep Memo on the pho
 - They can ask in their own words, such as "Did the print shop answer on LINE?" [SKILL.md](../SKILL.md) tells you how to do it.
 - You send only what they have approved.
 - When you open a chat, its messages count as read, and the other person can see that.
-- The chats stay on this computer, but what you read of them goes to the maker of your AI model. [Who else could see them](security.md).
-- **On Windows and Linux:** they are among the first who got this far. A [setup report](https://github.com/joffreeai/line-tablet/issues/new?template=setup-report.md) lets `--experimental` go for everybody. Write one only if they want that, without names, chats and LINE IDs, for everybody can read it. Show it to them before it goes out.
+- The chats stay on this computer, but what you read of them goes to the company behind your AI model. [Who else could see them](security.md).
+- **On Windows and Linux:** they are among the first to get this far. A [setup report](https://github.com/joffreeai/line-tablet/issues/new?template=setup-report.md) lets `--experimental` go for everybody. Write one only if they want that, without names, chats and LINE IDs, for everybody can read it. Show it to them before it goes out.
 
 ## Names in Traditional Chinese
 
@@ -284,8 +284,8 @@ For a user whose phone and computer are set to 繁體中文. LINE on the tablet 
 
 - **Update this program:** `git -C "$HOME/.agents/skills/line-tablet" pull --ff-only`. The tablet stays as it is.
 - **LINE signed the tablet out,** as it does with a device that is not used for long: do [step 5](#5-sign-in) again.
-- **A newer LINE.** LINE on the tablet never updates by itself. From time to time LINE ends old versions: in November 2026, those before 14.4.6. When it ends this one, update this program first, and see here which version it knows then. `line-tablet install --from` puts a newer one over the old one, and LINE stays signed in.
-- **Another computer:** do all the steps there. LINE allows one Android device beside the phone, so the tablet here is signed out then.
+- **A newer LINE.** LINE on the tablet never updates by itself. From time to time LINE stops supporting old versions: in November 2026, those before 14.4.6. When it drops this one, update this program first, and see here which version it then supports. `line-tablet install --from` puts a newer one over the old one, and LINE stays signed in.
+- **Another computer:** do all the steps there. LINE allows one Android device besides the phone, so the tablet here is signed out then.
 - **Remove it all:**
   1. **User:** in LINE on the phone, open **Home**, the settings, **Account**, **Devices**, and sign the tablet out. It is called `Android SDK built for arm64` or `sdk_gphone64_x86_64`.
   2. **Agent:** run `line-tablet stop`. Then delete the tablet with LINE and its chats: `line-tablet.avd` and `line-tablet.ini` in `~/.android/avd`.
