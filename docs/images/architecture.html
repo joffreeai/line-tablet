@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- The source of both pictures. In a browser, architecture.html draws architecture.png, and architecture.html?lang=zh-TW draws
+     architecture.zh-TW.png. Each picture is 1920 pixels wide: the drawing at one and a half times its size. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How line-tablet works</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Instrument+Sans:wght@500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #FBF8F1; }
+  svg { display: block; width: 1280px; height: 620px; }
+  .title { font: 600 24px 'Newsreader', 'Noto Serif TC', serif; }
+  .where { font: 500 17px 'Instrument Sans', 'Noto Sans TC', system-ui, sans-serif; }
+  .name { font: 600 22px 'Instrument Sans', 'Noto Sans TC', system-ui, sans-serif; }
+  .code { font: 500 20px 'IBM Plex Mono', ui-monospace, monospace; }
+  .sub { font: 500 17px 'Instrument Sans', 'Noto Sans TC', system-ui, sans-serif; }
+  .flow { fill: none; stroke-width: 1.8; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">How line-tablet works</title>
+  <desc id="d">On your computer, your coding agent runs line-tablet. It looks, taps and types in LINE's own Android app, which runs on a virtual tablet without a window. That tablet is signed in to your LINE account as a second device. Your phone stays the main device.</desc>
+  <defs>
+    <marker id="pebble" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto-start-reverse"><polygon points="0 0, 8 3.5, 0 7" fill="#716C66"/></marker>
+    <marker id="ochre" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto-start-reverse"><polygon points="0 0, 8 3.5, 0 7" fill="#BC7F25"/></marker>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".95"/><stop offset=".5" stop-color="#FFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFF" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".32"/><stop offset=".45" stop-color="#FFF" stop-opacity=".08"/><stop offset="1" stop-color="#FFF" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".68"/><stop offset="1" stop-color="#FFF" stop-opacity=".46"/></linearGradient>
+    <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2824" stop-opacity=".95"/><stop offset="1" stop-color="#151310" stop-opacity=".97"/></linearGradient>
+    <linearGradient id="lantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEC06A"/><stop offset="1" stop-color="#E2A73E"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#E5AC45" stop-opacity=".5"/><stop offset=".55" stop-color="#E5AC45" stop-opacity=".16"/><stop offset="1" stop-color="#E5AC45" stop-opacity="0"/></radialGradient>
+    <radialGradient id="harbor" gradientUnits="userSpaceOnUse" cx="180" cy="90" r="460" gradientTransform="translate(180 90) scale(1 .6) translate(-180 -90)"><stop offset="0" stop-color="#D8E8F0" stop-opacity=".95"/><stop offset="1" stop-color="#D8E8F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="honey" gradientUnits="userSpaceOnUse" cx="1040" cy="120" r="480" gradientTransform="translate(1040 120) scale(1 .52) translate(-1040 -120)"><stop offset="0" stop-color="#FCE5B8" stop-opacity=".95"/><stop offset="1" stop-color="#FCE5B8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="apricot" gradientUnits="userSpaceOnUse" cx="560" cy="610" r="560" gradientTransform="translate(560 610) scale(1 .34) translate(-560 -610)"><stop offset="0" stop-color="#FBE0CF" stop-opacity=".9"/><stop offset="1" stop-color="#FBE0CF" stop-opacity="0"/></radialGradient>
+    <filter id="lift" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#181613" flood-opacity=".07"/></filter>
+  </defs>
+  <rect width="1280" height="620" fill="#FBF8F1"/><rect width="1280" height="620" fill="url(#harbor)"/><rect width="1280" height="620" fill="url(#honey)"/><rect width="1280" height="620" fill="url(#apricot)"/>
+
+  <!-- your computer -->
+  <rect x="32" y="32" width="1216" height="376" rx="28" fill="url(#frost)"/><rect x="33" y="33" width="1214" height="374" rx="27" fill="none" stroke="url(#light)"/><rect x="32" y="32" width="1216" height="376" rx="28" fill="none" stroke="rgba(24,22,19,.07)"/>
+  <text x="64" y="76" class="title" fill="#181613">Your computer</text><text x="64" y="104" class="where" fill="#504C47">a Mac, Windows or Linux</text>
+
+  <!-- connectors -->
+  <path class="flow" d="M 346,212 H 434" stroke="#716C66" marker-start="url(#pebble)" marker-end="url(#pebble)"/>
+  <ellipse cx="1016" cy="190" rx="236" ry="150" fill="url(#glow)"/>
+  <path class="flow" d="M 706,212 H 812" stroke="#BC7F25" stroke-width="2.4" marker-start="url(#ochre)" marker-end="url(#ochre)"/>
+  <path class="flow" d="M 1168,326 V 470" stroke="#716C66" marker-start="url(#pebble)" marker-end="url(#pebble)"/>
+  <path class="flow" d="M 706,524 H 812" stroke="#716C66" marker-start="url(#pebble)" marker-end="url(#pebble)"/>
+
+  <!-- the agent, and the program -->
+  <g><rect x="64" y="164" width="272" height="96" rx="12" fill="rgba(255,255,255,.86)" filter="url(#lift)"/><rect x="64" y="164" width="272" height="96" rx="12" fill="none" stroke="rgba(24,22,19,.10)"/><text x="84" y="206" class="name" fill="#181613">Your coding agent</text><text x="84" y="234" class="sub" fill="#504C47">Claude Code, Codex, …</text></g>
+  <text x="64" y="296" class="where" fill="#504C47">It asks you before it sends.</text>
+  <g><rect x="444" y="164" width="252" height="96" rx="12" fill="rgba(255,255,255,.86)" filter="url(#lift)"/><rect x="444" y="164" width="252" height="96" rx="12" fill="none" stroke="rgba(24,22,19,.10)"/><text x="464" y="206" class="code" fill="#181613">line-tablet</text><text x="464" y="234" class="sub" fill="#504C47">looks, taps and types</text></g>
+
+  <!-- the tablet: its frame, the list of chats, and an open chat -->
+  <g><rect x="824" y="68" width="384" height="248" rx="24" fill="url(#smoke)" filter="url(#lift)"/><rect x="824.5" y="68.5" width="383" height="247" rx="23.5" fill="none" stroke="url(#dark)"/></g>
+  <rect x="838" y="82" width="356" height="220" rx="12" fill="#FBF8F1"/>
+  <path d="M 850,82 H 966 V 302 H 850 Q 838,302 838,290 V 94 Q 838,82 850,82 Z" fill="#F3EDE1"/>
+  <g fill="#CFC8BB"><circle cx="860" cy="108" r="10"/><rect x="878" y="100" width="58" height="6" rx="3"/><rect x="878" y="111" width="74" height="5" rx="2.5" opacity=".6"/></g>
+  <rect x="844" y="130" width="116" height="40" rx="8" fill="#FBE3B4"/><g fill="#BC7F25"><circle cx="860" cy="150" r="10" opacity=".75"/><rect x="878" y="142" width="66" height="6" rx="3"/><rect x="878" y="153" width="52" height="5" rx="2.5" opacity=".6"/></g>
+  <g fill="#CFC8BB"><circle cx="860" cy="192" r="10"/><rect x="878" y="184" width="46" height="6" rx="3"/><rect x="878" y="195" width="70" height="5" rx="2.5" opacity=".6"/><circle cx="860" cy="234" r="10"/><rect x="878" y="226" width="62" height="6" rx="3"/><rect x="878" y="237" width="44" height="5" rx="2.5" opacity=".6"/><circle cx="860" cy="276" r="10"/><rect x="878" y="268" width="52" height="6" rx="3"/><rect x="878" y="279" width="66" height="5" rx="2.5" opacity=".6"/></g>
+  <rect x="982" y="100" width="84" height="7" rx="3.5" fill="#8F8A82"/><path d="M 966,120 H 1194" stroke="rgba(24,22,19,.08)"/>
+  <g><rect x="982" y="134" width="122" height="34" rx="12" fill="#FFF" stroke="rgba(24,22,19,.10)"/><rect x="994" y="144" width="96" height="5" rx="2.5" fill="#CFC8BB"/><rect x="994" y="154" width="62" height="5" rx="2.5" fill="#CFC8BB"/></g>
+  <g><rect x="982" y="176" width="88" height="24" rx="12" fill="#FFF" stroke="rgba(24,22,19,.10)"/><rect x="994" y="185.5" width="62" height="5" rx="2.5" fill="#CFC8BB"/></g>
+  <g><rect x="1050" y="210" width="130" height="34" rx="12" fill="url(#lantern)"/><rect x="1062" y="220" width="104" height="5" rx="2.5" fill="#7A5310" opacity=".55"/><rect x="1062" y="230" width="70" height="5" rx="2.5" fill="#7A5310" opacity=".55"/></g>
+  <rect x="982" y="264" width="198" height="24" rx="12" fill="#FFF" stroke="rgba(24,22,19,.12)"/><rect x="996" y="273.5" width="70" height="5" rx="2.5" fill="#CFC8BB"/>
+  <text x="824" y="352" class="name" fill="#181613">LINE's own Android app</text><text x="824" y="380" class="sub" fill="#504C47">on a virtual tablet, without a window</text>
+
+  <!-- outside your computer -->
+  <text x="64" y="516" class="where" fill="#504C47">For LINE, the tablet is a second</text><text x="64" y="541" class="where" fill="#504C47">device of your account.</text>
+  <g><rect x="444" y="480" width="252" height="88" rx="12" fill="rgba(255,255,255,.86)" filter="url(#lift)"/><rect x="444" y="480" width="252" height="88" rx="12" fill="none" stroke="rgba(24,22,19,.10)"/><text x="464" y="517" class="name" fill="#181613">Your phone</text><text x="464" y="545" class="sub" fill="#504C47">stays the main device</text></g>
+  <g><rect x="824" y="480" width="384" height="88" rx="16" fill="url(#smoke)"/><rect x="824.5" y="480.5" width="383" height="87" rx="15.5" fill="none" stroke="url(#dark)"/><text x="848" y="517" class="name" fill="#FBF8F1">LINE's servers</text><text x="848" y="545" class="sub" fill="#BBB7AF">your account and your chats</text></g>
+</svg>
+<script>
+  // The same drawing with the labels in Traditional Chinese.
+  const zhTW = {
+    "Your computer": "你的電腦",
+    "a Mac, Windows or Linux": "Mac、Windows 或 Linux",
+    "Your coding agent": "你的 coding agent",
+    "Claude Code, Codex, …": "Claude Code、Codex 等",
+    "It asks you before it sends.": "傳送前會先問過你。",
+    "looks, taps and types": "看畫面、點按、打字",
+    "LINE's own Android app": "LINE 官方 Android App",
+    "on a virtual tablet, without a window": "在虛擬平板上執行，不會跳出視窗",
+    "For LINE, the tablet is a second": "對 LINE 來說，這台平板",
+    "device of your account.": "是你帳號的第二台裝置。",
+    "Your phone": "你的手機",
+    "stays the main device": "仍然是主要裝置",
+    "LINE's servers": "LINE 的伺服器",
+    "your account and your chats": "你的帳號和聊天內容",
+  };
+  if (new URLSearchParams(location.search).get("lang") === "zh-TW") {
+    document.documentElement.lang = "zh-Hant-TW";
+    for (const text of document.querySelectorAll("svg text")) text.textContent = zhTW[text.textContent] ?? text.textContent;
+  }
+</script>
+</body>
+</html>

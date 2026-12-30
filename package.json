@@ -1,0 +1,17 @@
+{
+  "name": "line-tablet",
+  "private": true,
+  "description": "An agent skill that reads and sends in the user's own LINE, through LINE's Android app on a virtual tablet on the computer",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "line-tablet": "bin/line-tablet",
+    "line-desktop": "bin/line-desktop"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}
