@@ -1,6 +1,6 @@
 # How it works
 
-LINE gives programs no way into a personal account. So this program uses LINE as a person does: it looks at LINE's screen, taps and types. LINE is its own Android app, as it is, on a virtual tablet.
+LINE has no API for reading and answering a person's own chats. So this program uses LINE the way a person does: it looks at LINE's screen, taps and types. LINE is its own Android app, as it is, on a virtual tablet.
 
 ```
 your agent      this computer                                                LINE
@@ -11,7 +11,7 @@ JSON      ◀──    says what it read, or what was sent
 ```
 
 - **The tablet is Google's Android emulator,** which developers use for testing apps. It runs without a window, so it needs neither the screen nor the mouse.
-- **LINE is signed in as one more device** (LINE calls it a sub device), beside the phone. The phone stays the main device.
+- **LINE is signed in as an extra device** (LINE calls it a sub device), alongside the phone. The phone stays the main device.
 - **No unofficial client:** nothing here speaks LINE's network protocol, changes the app, or reads its files.
 
 ## The parts
@@ -21,7 +21,7 @@ JSON      ◀──    says what it read, or what was sent
 | `bin/line-tablet` | Starts the program |
 | `lib/android/cli.js` | Reads the command line. One command at a time holds the lock |
 | `lib/android/commands.js` | The commands that work in LINE. Each checks its arguments and the send log first, so a mistake never starts the tablet |
-| `lib/android/line.js` | Works LINE's screens: searches, opens a chat, types, sends |
+| `lib/android/line.js` | Operates LINE's screens: searches, opens a chat, types, sends |
 | `lib/android/rows.js` | Reads chats and messages from the screen, and puts the pages of a long list together |
 | `lib/android/layout.js` | Finds something on the screen by its text or its name |
 | `lib/android/device.js` | The tablet: on, off, look, tap, type |
@@ -31,7 +31,7 @@ JSON      ◀──    says what it read, or what was sent
 | `lib/sendlog.js`, `lib/logdir.js` | The log that keeps a message from going out twice, and the folder where it goes |
 | `lib/errors.js` | Every error, with what to do about it |
 
-`bin/line-desktop` and the other files belong to the second tool, which works [LINE's Mac app](mac-app.md).
+`bin/line-desktop` and the other files belong to the second tool, which controls [LINE's Mac app](mac-app.md).
 
 Google's programs are started only by `device.js` and `setup.js`: `adb`, `emulator`, `android`, `apksigner` and `aapt`, and with them what the system has for unpacking a file or ending a process. That is why the tests need neither a tablet nor LINE.
 
@@ -50,8 +50,8 @@ These variables change where the program looks: `ANDROID_HOME` for Android's too
 - **The tablet is held upright:** the chat list is on the left, and the open chat on the right. Each look checks that, because the layout tool lets go of the rotation when it starts or ends. It also closes the box that Android puts over LINE on a busy computer ("… isn't responding").
 - **Searching.** Each search starts on a new search page, because an open one goes on showing the word before. Its rows count once two looks agree. That it found nothing counts once four do.
 - **Opening a chat by its title** works only when it is the only one with that title among the chats, and among the friends and groups. A chat and a friend with the same title can be two people: somebody who is no friend, and a friend without a chat. So the chat is opened from the friend's page. When it is empty, the title is searched for again, because then both have a chat. The open chat's own header has to say the title too, and nothing is sent once it says another one. A tap on a search result is never repeated, because a second one could land on something in the open chat, such as a call.
-- **Sending.** A message counts as sent once LINE shows a new one of the user's with a time since the tap: the same text or file name, or for a film the same length. Each command first sets the tablet's clock by the computer's.
-- **Films and photos.** A film goes through LINE's gallery, and so does a photo with `--inline`. The gallery names no files, so the one to send is the only one on the tablet, and a film must have the right length there.
+- **Sending.** A message counts as sent once LINE shows a new one of the user's with a time since the tap: the same text or file name, or for a video the same length. Each command first sets the tablet's clock by the computer's.
+- **Videos and photos.** A video goes through LINE's gallery, and so does a photo with `--inline`. The gallery names no files, so the one to send is the only one on the tablet, and a video must have the right length there.
 - **Never twice.** Before the tap that sends, the program writes the message's key into the send log, and after it, what came of it. When it can't tell, the key is `uncertain`, and no command sends it again until somebody has looked at the chat. Each of several files has a key of its own (`KEY#1`, `KEY#2`), so a second try goes on after the last one that went out.
 
 ## How a long list is read
@@ -75,7 +75,7 @@ Seen on a Mac in December 2026, with LINE 15.6.0:
 - The tablet got only the messages of the last two weeks before it was signed in. An older chat is found under Friends, and opens empty.
 - After a start, LINE fetches by itself what came in meanwhile. After 7 hours off, all of it was in the first chat list that a command read.
 - Every message has a time on the screen. One without is cut off by the edge of the list, or it is the user's and still on its way. The sender's name stands only at the first of the messages that somebody sends within a minute.
-- LINE takes no film of more than 5 minutes into a chat. It says so in a message that the layout does not show. So `send-files` sends such a film as a file.
-- An upright film arrives as 720×1280. From LINE for Mac, it arrives as 404×720.
+- LINE takes no video of more than 5 minutes into a chat. It says so in a message that the layout does not show. So `send-files` sends such a video as a file.
+- An upright video arrives as 720×1280. From LINE for Mac, it arrives as 404×720.
 - LINE signs out such a device when it is not used for some time. How long, it does not say.
 - LINE's search finds no messages for a word of one letter.

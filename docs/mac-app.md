@@ -1,6 +1,6 @@
 # LINE's Mac app
 
-For the coding agent. `line-desktop` is the second tool, for a Mac only. It works LINE's Mac app as a person does: it reads the window from the screen, and uses the mouse and the keyboard. So it runs only while the Mac is unlocked and nobody uses it. Take it for what the tablet can't do: read messages from more than two weeks before the tablet was signed in, and add a friend.
+For the coding agent. `line-desktop` is the second tool, for a Mac only. It uses LINE's Mac app the way a person does: it reads the window from the screen, and uses the mouse and the keyboard. So it runs only while the Mac is unlocked and nobody is using it. Take it for what the tablet can't do: read messages from more than two weeks before the tablet was signed in, and add a friend.
 
 `line-desktop` below stands for `node "$HOME/.agents/skills/line-tablet/bin/line-desktop"`.
 
@@ -61,7 +61,7 @@ line-desktop send-files --chat "Sample Print Shop" --file "/path/to/quote.pdf" -
 - **A text** is typed into the empty input box, compared there, and sent with Enter. When the box holds something already, it may be the user's own draft: it is left alone, and the command says `INPUT_NOT_EMPTY`.
 - **Files** are dragged onto the chat, as from the Finder. LINE then asks in a window of its own, "Send files", and the tool clicks its button only when the number and the names of the files are right there.
 - **Give files short names,** of up to 20 characters. LINE cuts longer ones, and the command then refuses.
-- **A `.jpg` or `.png` arrives as a photo without its name,** and an `.mp4` as a film that plays in the chat. A film counts as sent when it is uploaded. That can take minutes, so give the command time, and send one film per command.
+- **A `.jpg` or `.png` arrives as a photo without its name,** and an `.mp4` as a video that plays in the chat. A video counts as sent when it is uploaded. That can take minutes, so give the command time, and send one video per command.
 
 ## Add a friend
 
@@ -100,13 +100,13 @@ Every other code brings its own `action`.
 ## How it works
 
 - `native/line-ax.swift` is a small program on macOS's own interfaces. It clicks, types and drags, tells how long nobody has touched the Mac, and reads text from a picture of LINE's window (Apple's Vision). It decides nothing. LINE's window tells programs little about what is in it, so titles, rows, menus and messages are read from the picture. The pictures are deleted at once, except those of `--screenshot` and of some failures, which go to the log folder.
-- `native/panel.applescript` works the window for saving a chat. It never changes the folder there. The saved chat is then moved into the log folder.
+- `native/panel.applescript` operates the window for saving a chat. It never changes the folder there. The saved chat is then moved into the log folder.
 - `lib/ui-map.js` holds where LINE's controls are, and LINE's words in English, Chinese and Japanese. When LINE changes, `line-desktop ax-dump --log-dir D` saves what LINE's window tells, with every name and message replaced by its length.
 - One click or key can send: Enter for a text, "Send" in LINE's own window for files. It comes only after all checks have passed, and never with `--dry-run`.
 
 ## What is tested
 
-On one Mac, from November to December 2026, with LINE 26.5 to 26.7 in English: finding, reading and sending texts, files, photos and films, and adding official accounts. LINE in Chinese or Japanese is not tested. Two things need `--experimental`, because nobody has seen them work: `send-files --via picker`, an older way through LINE's window for choosing files, and adding a personal account.
+On one Mac, from November to December 2026, with LINE 26.5 to 26.7 in English: finding, reading and sending texts, files, photos and videos, and adding official accounts. LINE in Chinese or Japanese is not tested. Two things need `--experimental`, because nobody has seen them work: `send-files --via picker`, an older way through LINE's window for choosing files, and adding a personal account.
 
 ## Credits
 

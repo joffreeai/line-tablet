@@ -5,7 +5,7 @@ Pull requests and setup reports are welcome.
 ## Help we want
 
 - **The first sign-in on Windows or Linux.** Do [the setup](docs/setup.md) to its end, send a text and a file to your own Keep Memo with `--experimental`, and open a [setup report](https://github.com/joffreeai/line-tablet/issues/new?template=setup-report.md): what worked, and what broke. Once both have arrived from there, the option goes for everybody.
-- **Other versions of LINE.** The program knows the screens of LINE 15.6.0. A report on a newer one helps, before LINE ends this one.
+- **Other versions of LINE.** The program knows the screens of LINE 15.6.0. A report on a newer one helps, before LINE stops supporting this one.
 - **Fixes** for what you find.
 - **Shorter and clearer texts.** The README is there in English and in Traditional Chinese. If you can write only one of them, say so in the pull request.
 
@@ -13,7 +13,7 @@ Pull requests and setup reports are welcome.
 
 **With the real LINE,** in December 2026, on a Mac with Apple silicon (macOS 27.2) and one account, with LINE 15.6.0:
 
-- finding, reading and sending: texts, files, photos and films, one or several files at once, to chats opened by title, by ID and by link;
+- finding, reading and sending: texts, files, photos and videos, one or several files at once, to chats opened by title, by ID and by link;
 - the whole list of chats, one long group chat, and one long chat with one person, with names, read marks, reactions, replies, stickers and photos;
 - two commands at once, a command that came while the tablet turned itself off, and commands that were killed while the tablet started and while they read.
 

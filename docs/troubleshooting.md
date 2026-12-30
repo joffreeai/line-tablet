@@ -52,7 +52,7 @@ When that is in order, and a command still says `TABLET_START_FAILED`, the end o
 | LINE on the phone says that the code is not valid | It has just changed, as it does every 30 seconds | **User:** scan the one that the page shows now |
 | The page shows a number, but the phone does not ask for one | LINE on the phone has missed it | **User:** close LINE on the phone, open it again, and scan the code once more |
 | The page shows LINE's screen in place of a code | LINE wants something more, such as a number on the phone | **User:** do what it says there, on the phone |
-| LINE is gone from the user's Android tablet | LINE allows one Android device beside the phone | The user chooses which of the two has it |
+| LINE is gone from the user's Android tablet | LINE allows one Android device besides the phone | The user chooses which of the two has it |
 
 ## Reading and sending
 

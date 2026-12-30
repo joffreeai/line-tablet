@@ -250,10 +250,10 @@ test('the numbers in the texts are those of the code', () => {
       'SKILL.md': 'reading back took more than # minutes',
       'docs/how-it-works.md': 'stops after # minutes of reading back',
     }],
-    [constant('lib/android/line.js', 'LONGEST_FILM') / 60, {
+    [constant('lib/android/line.js', 'LONGEST_VIDEO') / 60, {
       'SKILL.md': 'of up to # minutes plays in the chat',
-      'docs/how-it-works.md': 'no film of more than # minutes',
-      'lib/android/cli.js': 'A film of up to # minutes plays in the chat',
+      'docs/how-it-works.md': 'no video of more than # minutes',
+      'lib/android/cli.js': 'A video of up to # minutes plays in the chat',
     }],
     [constant('lib/android/line.js', 'MORE_PAGES'), { 'docs/how-it-works.md': 'up to # more pages' }],
     [constant('lib/android/line.js', 'LOOKS'), { 'docs/how-it-works.md': 'seconds and # looks' }],
