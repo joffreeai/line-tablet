@@ -56,7 +56,7 @@ And three things may be in the way. Ask the user about them:
 | **Git.** `git --version` | **User:** a window asks to install the command line developer tools. Click **Install** | `winget install Git.Git` | The line below |
 | **Node 22** or newer. `node --version` | `brew install node`, or its installer from [nodejs.org](https://nodejs.org/en/download) | `winget install OpenJS.NodeJS.LTS` | As [nodejs.org](https://nodejs.org/en/download) says. The one that `apt` has is new enough on Ubuntu 26.04, but not on Ubuntu 24.04 and Debian 13 |
 | **Java 17** or newer. `java -version` | `brew install openjdk`. After that, `java` still says that there is none, but `line-tablet` finds it. Or the installer from [adoptium.net](https://adoptium.net) | `winget install EclipseAdoptium.Temurin.21.JRE` | The line below |
-| **curl, unzip,** and for Google's emulator the library **libX11** | They are there | It needs no more | The line below |
+| **curl, unzip,** and two libraries: **libX11** for Google's emulator, **libatomic** for Node 26 | They are there | It needs no more | The line below |
 | **The right to run a virtual computer** | It is there | **User:** see below | **User:** see below |
 
 On Windows, only a new terminal finds a program that was just installed. In PowerShell, this line has the same effect:
@@ -68,7 +68,7 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 **User, on Debian and Ubuntu:** this line installs all of it but Node. Other systems have the same under other names.
 
 ```bash
-sudo apt install git curl unzip default-jre-headless libx11-6
+sudo apt install git curl unzip default-jre-headless libx11-6 libatomic1
 ```
 
 **User, on Windows:** press Windows+X, choose **Terminal (Admin)**, and click **Yes** when Windows asks. Run the line below there. It turns on "Windows Hypervisor Platform", a part of Windows that lets a virtual computer use the processor directly. Then Windows asks whether to restart the computer: save your work first, and answer `Y`.
@@ -154,7 +154,7 @@ $tools = "$sdk\cmdline-tools"
 if (-not (Test-Path "$tools\latest")) {
   New-Item -ItemType Directory -Force $tools | Out-Null
   curl.exe -fLo "$tools\tools.zip" https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip
-  Expand-Archive -Force "$tools\tools.zip" $tools
+  & "$env:SystemRoot\System32\tar.exe" -xf "$tools\tools.zip" -C $tools
   Rename-Item "$tools\cmdline-tools" latest
   Remove-Item "$tools\tools.zip"
 }

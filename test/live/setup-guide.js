@@ -22,7 +22,8 @@ function run(program, args) {
   const begin = Date.now();
   const { error, status, stdout, stderr } = spawnSync(program, args, { env, encoding: 'utf8', maxBuffer: 2 ** 28, timeout: 20 * 60_000 });
   if (error) throw error;
-  console.log(`\n$ ${program} ${args.join(' ')}\n${`${stdout}${stderr}`.trim().slice(-1500)}\n(exit ${status}, ${Math.round((Date.now() - begin) / 1000)} s)`);
+  const said = `${stdout}${stderr}`.split(/\r?\n/).map((line) => line.split('\r').at(-1)).join('\n').trim(); // a progress bar only at its end
+  console.log(`\n$ ${program} ${args.join(' ')}\n${said}\n(exit ${status}, ${Math.round((Date.now() - begin) / 1000)} s)`);
   return { status, stdout, stderr };
 }
 

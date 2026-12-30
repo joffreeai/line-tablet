@@ -57,8 +57,7 @@ test('Device builds exact command lines for adb, shell, power, screen, and LINE 
   assert.ok(launches[0].args.includes('-no-snapshot'));
   assert.ok(launches[0].args.includes('-lowram'));
   assert.equal(launches[0].args[launches[0].args.indexOf('-memory') + 1], '1536');
-  const { ANDROID_HOME, ANDROID_AVD_HOME, PATH } = launches[0].opts.env;
-  assert.deepEqual([ANDROID_HOME, ANDROID_AVD_HOME, PATH], [sdk, avdHome, process.env.PATH], 'it looks for the tablet where this tool does');
+  assert.deepEqual(launches[0].opts.env, { ...process.env, ANDROID_HOME: sdk, ANDROID_AVD_HOME: avdHome }, 'it looks for the tablet where this tool does');
   assert.equal(fs.readFileSync(path.join(state, 'tablet.pid'), 'utf8'), '54321');
   assertRights(path.join(state, 'tablet.pid'), 0o600);
 
