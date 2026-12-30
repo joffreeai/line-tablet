@@ -7,7 +7,7 @@ They apply to everyone, person or agent, who changes `line-tablet`. If your user
 - Every change goes through a pull request, and CI must pass before the merge.
 - Run `npm test` from the repository's folder before that. It needs Node 22 or newer, and no packages.
 - No test starts a tablet, a browser or LINE, writes outside a temporary folder, or connects to another computer. `test/helpers/fake-tablet.js` stands for the tablet, and `test/helpers/fake-line.js` for LINE on it.
-- CI also goes through [the setup](docs/setup.md) on Linux and Windows, up to the tablet without LINE, with the commands as they stand in the guide. `test/live/container.sh` and `test/live/setup-guide.js` find them by their first words and by their order, so keep these in step with the guide, and keep each block whole in itself.
+- CI also goes through [the setup](docs/setup.md) on Linux and Windows, up to the tablet without LINE, with the commands as they stand in the guide. `test/live/container.sh` and `test/live/setup-guide.js` find them by their first words and by their order, so keep these in step with the guide, and keep each block whole in itself. These jobs download from Google and others, so GitHub does not hold up a merge for them. When one fails, find out why: run it again if a download failed, and repair the guide if it no longer works.
 - After a change to how a long list is read (`lib/android/rows.js`, `lib/android/line.js`), read a thousand invented chats: `RANDOM_CHATS=1000 node --test --test-name-pattern "of any chat" test/android/line.test.js`.
 - After a change to `native/line-ax.swift`, run the tests on a Mac with `LINE_DESKTOP_NATIVE_TESTS=1`, as CI does. For a moment that puts two windows on the screen that can hardly be seen.
 
